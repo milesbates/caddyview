@@ -1,0 +1,13 @@
+# Secrets — never commit
+Config/Secrets.xcconfig
+
+# Xcode
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+.build/
+*.xcuserstate
+
+# macOS
+.DS_Store

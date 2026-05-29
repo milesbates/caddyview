@@ -1,0 +1,33 @@
+# XcodeGen spec. On a Mac: `brew install xcodegen && xcodegen generate && open MetaGlassesApp.xcodeproj`
+name: MetaGlassesApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.2"
+
+configFiles:
+  Debug: Config/Secrets.xcconfig
+  Release: Config/Secrets.xcconfig
+
+packages:
+  MetaWearablesDAT:
+    url: https://github.com/facebook/meta-wearables-dat-ios
+    from: 0.1.0   # set to the latest available version in Xcode's package picker
+
+targets:
+  MetaGlassesApp:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MetaGlassesApp
+        DEVELOPMENT_TEAM: $(DEVELOPMENT_TEAM)
+    dependencies:
+      - package: MetaWearablesDAT
+        product: MWDATCore
+      - package: MetaWearablesDAT
+        product: MWDATCamera

@@ -1,0 +1,27 @@
+# --- Scope: this repo is CaddyView only ---
+# Unrelated projects / local tooling in this directory
+/backend/
+/frontend/
+/.claude/
+
+# Secrets — never commit (real tokens live here on the Mac)
+**/Secrets.xcconfig
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Xcode / Swift (generated on the Mac)
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+
+# OS junk
+.DS_Store
+Thumbs.db
